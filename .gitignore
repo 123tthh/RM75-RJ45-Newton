@@ -2,6 +2,8 @@ __pycache__/
 *.py[codz]
 *$py.class
 *.so
+*.log
+*.pid
 
 # Packaging and virtual environments
 .Python
@@ -33,6 +35,7 @@ __pypackages__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.cache/
 .pyre/
 .hypothesis/
 .tox/
@@ -86,3 +89,7 @@ script_editor/archive/
 # Local editor/tool configuration
 .claude/
 ros2_control/.marscode/
+.pybuilder/
+target/
+docs/_build/
+site/
