@@ -74,12 +74,8 @@ insertion_log.csv
 # Archived/generated project data (kept locally, not versioned)
 assets/archive/
 exports/
-TRACK_EXAMPLE/
 参考/
 docs/archive/
-docs/FINAL_SUMMARY.md
-docs/OOB_ANALYSIS_*.md
-docs/TRAINING_STAGED_STRATEGY.md
 scripts/archive/
 scripts/archive_debug/
 scripts/archive_diagnostic/
