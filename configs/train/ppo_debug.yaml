@@ -1,0 +1,3 @@
+num_envs: 16
+max_iterations: 20
+seed: 42

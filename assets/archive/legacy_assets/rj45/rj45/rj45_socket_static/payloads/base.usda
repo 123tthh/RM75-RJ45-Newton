@@ -1,0 +1,61 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    defaultPrim = "rj45_socket_static"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpafg6xjz1/rj45_socket_static.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rj45_socket_static_z7jbwxty/usdex_rj45_socket_static/rj45_socket_static.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rj45_socket_static_z7jbwxty/temp_rj45_socket_static/rj45_socket_static.usd
+
+
+Generated from Composed Stage of root layer /home/gtk/tianji_netwon_ws/assets/rj45/rj45_socket_static/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./robot.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "rj45_socket_static" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "rj45_socket_static"
+    }
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.00835, -0.01275, -0.006349992), (0.00835, 0.01275, 0.006349992), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.00835, -0.01275, -0.006349992), (0.00835, 0.01275, 0.006349992)]
+
+    def Scope "Materials"
+    {
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "socket_world"
+        {
+            def Xform "rj45_socket_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/rj45_socket>
+            )
+            {
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+}
+
