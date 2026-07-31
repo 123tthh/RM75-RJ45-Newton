@@ -1,0 +1,92 @@
+source_usd: /home/gtk/newton_rm75_ws/RM75_rj45_newton_coupled_rl/assets/vendor/newton_rj45/rj45_plug.usd
+source_sha256: 50c95bcfb63544777f9148d548aac6f16b62f65cacbaaa9316453d579de4b4fa
+runtime_usd: /home/gtk/newton_rm75_ws/RM75_rj45_newton_coupled_rl/assets/runtime/rj45/rj45_plug.usd
+runtime_sha256: 50c95bcfb63544777f9148d548aac6f16b62f65cacbaaa9316453d579de4b4fa
+required_prims:
+- /World/Socket
+- /World/Plug
+- /World/Latch
+- /World/CableCurve
+canonical_transforms_xyzw:
+  /World/Socket:
+  - 0.0
+  - 0.0
+  - 0.011653749272227287
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  /World/Plug:
+  - 0.0
+  - -0.0037149800918996334
+  - 0.010849999263882637
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  /World/Latch:
+  - 0.0
+  - -0.006512219086289406
+  - 0.014877867884933949
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  /World/CableCurve:
+  - 0.0
+  - -0.0005000000237487257
+  - 0.011528749018907547
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+mesh_exports:
+  socket:
+    vertex_count: 116
+    triangle_count: 230
+  plug:
+    vertex_count: 833
+    triangle_count: 1654
+  latch:
+    vertex_count: 67
+    triangle_count: 122
+cable_curve_point_count: 36
+axis_convention:
+  description: Socket outward/preinsert axis is -Y; commanded insertion travel is
+    +Y.
+  plug_tip_axis_local:
+  - 0.0
+  - -1.0
+  - 0.0
+  socket_insertion_axis_local:
+  - 0.0
+  - -1.0
+  - 0.0
+  canonical_insertion_axis_world:
+  - 0.0
+  - -1.0
+  - 0.0
+  insertion_travel_axis_world:
+  - 0.0
+  - 1.0
+  - 0.0
+plug_mount_T_tool_xyzw:
+- 0.0
+- 0.0
+- 0.15
+- 0.70710678
+- 0.0
+- 0.0
+- 0.70710678
+cable_root_T_plug_xyzw:
+- 3.637978807091713e-11
+- -0.013508727250155061
+- -0.0006499998271465302
+- 0.0
+- 0.0
+- 0.0
+- 1.0
+latch_axis_plug:
+- -1.0
+- 0.0
+- 0.0

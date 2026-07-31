@@ -1,0 +1,417 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 1e511afd..a11c52a6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -18,6 +18,8 @@
+ ### Fixed
+ 
+ - Fix `ViewerUSD` texture consumers observing partially written PNGs by publishing generated textures atomically (#3288)
++- Fix `SolverVBD` proxy coupling dropping fixed/CABLE joint reactions from body-wrench feedback
++  and reinterpreting destination-owned rigid-body motion as proxy teleportation.
+ - Fix `ModelBuilder.add_usd()` requiring the optional `mujoco` package when handling `MjcActuator` prims, including during default MJC equality conversion.
+ - Fix Style3D solver divergence caused by isolated vertices.
+ - Fix the `diffsim_bear` example crashing with its default CUDA configuration and diverging after a few training iterations.
+diff --git a/newton/_src/solvers/vbd/solver_vbd.py b/newton/_src/solvers/vbd/solver_vbd.py
+index 6babd83b..1c7e8bce 100644
+--- a/newton/_src/solvers/vbd/solver_vbd.py
++++ b/newton/_src/solvers/vbd/solver_vbd.py
+@@ -78,6 +78,7 @@ from .tri_mesh_collision import (
+ )
+ from .vbd_coupling_kernels import (
+     _harvest_vbd_body_particle_contact_forces_on_proxy_bodies_kernel,
++    _harvest_vbd_proxy_joint_wrenches_kernel,
+     _harvest_vbd_proxy_particle_body_contact_forces_kernel,
+     _harvest_vbd_proxy_particle_self_contact_forces_kernel,
+     _harvest_vbd_proxy_wrenches_kernel,
+@@ -875,7 +876,7 @@ class SolverVBD(SolverBase, CouplingInterface):
+             inputs=[
+                 float(dt),
+                 self.model.body_flags,
+-                int(BodyFlags.KINEMATIC),
++                int(BodyFlags.PROXY),
+                 self.model.body_world,
+                 self._rigid_pose_rebaseline_mask,
+                 state.body_q,
+@@ -910,8 +911,8 @@ class SolverVBD(SolverBase, CouplingInterface):
+                 "Set enable_rigid_soft_full_surface_contact=False for the coupled proxy solve, or drive the "
+                 "rigid bodies with standalone SolverVBD (which supports full-surface via the per-body path)."
+             )
+-        # Do not call super(); we can keep proxy-proxy collisions as we
+-        # are using a custom force harvesting hook
++        # Explicit VBD contact harvesting excludes virtual proxy-proxy and
++        # proxy-static reactions without removing those contacts from the solve.
+         self.set_rigid_history_update(bool(contacts_freshly_detected))
+         return contacts
+ 
+@@ -926,17 +927,7 @@ class SolverVBD(SolverBase, CouplingInterface):
+         contacts: Contacts | None,
+         dt: float,
+     ) -> None:
+-        """Harvest contact-only proxy-body wrenches.
+-
+-        VBD deliberately does not rely on the default momentum harvest here.
+-        The generic proxy path filters proxy-vs-proxy and proxy-vs-static rigid
+-        contacts so harvested momentum only reflects coupling-relevant
+-        interactions. VBD relaxes that restriction because allowing some proxy
+-        interaction inside the destination solve can strengthen the coupled
+-        solve. Those extra interactions still must not feed back through the
+-        coupling interface, so VBD harvests explicit contact forces instead of
+-        inferring feedback from total proxy momentum change.
+-        """
++        """Harvest contact and dynamic joint reactions on proxy bodies."""
+         self._apply_module_options()
+         if not self._coupling_has_rigid_avbd_state:
+             super().coupling_harvest_proxy_wrenches(
+@@ -951,12 +942,9 @@ class SolverVBD(SolverBase, CouplingInterface):
+             return
+ 
+         out_body_f.zero_()
+-        if contacts is None:
+-            return
+-
+         body_q_prev = self._coupling_body_q_prev_snapshot
+ 
+-        if contacts.rigid_contact_max > 0:
++        if contacts is not None and contacts.rigid_contact_max > 0:
+             body0, body1, point0, point1, force_on_body1, rigid_contact_count = self.collect_rigid_contact_forces(
+                 state_out.body_q,
+                 body_q_prev,
+@@ -984,7 +972,11 @@ class SolverVBD(SolverBase, CouplingInterface):
+                 device=self.device,
+             )
+ 
+-        if contacts.soft_contact_max > 0 and self.body_particle_contact_penalty_k.shape[0] >= contacts.soft_contact_max:
++        if (
++            contacts is not None
++            and contacts.soft_contact_max > 0
++            and self.body_particle_contact_penalty_k.shape[0] >= contacts.soft_contact_max
++        ):
+             wp.launch(
+                 _harvest_vbd_body_particle_contact_forces_on_proxy_bodies_kernel,
+                 dim=contacts.soft_contact_max,
+@@ -1015,6 +1007,56 @@ class SolverVBD(SolverBase, CouplingInterface):
+                 device=self.device,
+             )
+ 
++        control = self._coupling_control
++        wp.launch(
++            _harvest_vbd_proxy_joint_wrenches_kernel,
++            dim=body_local_to_proxy_global.shape[0],
++            inputs=[
++                body_local_to_proxy_global,
++                self.rigid_adjacency,
++                state_out.body_q,
++                body_q_prev,
++                self.model.body_q,
++                self.model.body_com,
++                self.model.body_inv_mass,
++                self.model.body_flags,
++                int(BodyFlags.PROXY),
++                self.model.joint_type,
++                self.model.joint_enabled,
++                self.model.joint_parent,
++                self.model.joint_child,
++                self.model.joint_X_p,
++                self.model.joint_X_c,
++                self.model.joint_axis,
++                self.model.joint_qd_start,
++                self.model.joint_target_q_start,
++                self.joint_constraint_start,
++                self.joint_penalty_k,
++                self.joint_penalty_kd,
++                self.joint_sigma_start,
++                self.joint_C_fric,
++                self.model.joint_target_ke,
++                self.model.joint_target_kd,
++                control.joint_target_q,
++                control.joint_target_qd,
++                self.model.joint_limit_lower,
++                self.model.joint_limit_upper,
++                self.model.joint_limit_ke,
++                self.model.joint_limit_kd,
++                self.joint_lambda_lin,
++                self.joint_lambda_ang,
++                self.joint_C0_lin,
++                self.joint_C0_ang,
++                self.joint_is_hard,
++                self.rigid_joint_alpha,
++                self.model.joint_dof_dim,
++                self.joint_rest_angle,
++                float(dt),
++                out_body_f,
++            ],
++            device=self.device,
++        )
++
+     def coupling_harvest_proxy_particle_forces(
+         self,
+         particle_local_to_proxy_global: wp.array[int],
+@@ -1731,6 +1773,7 @@ class SolverVBD(SolverBase, CouplingInterface):
+ 
+         if control is None:
+             control = self.model.control(clone_variables=False)
++        self._coupling_control = control
+ 
+         self._initialize_rigid_bodies(state_in, control, contacts, dt, update_rigid)
+         self._initialize_particles(state_in, state_out, dt)
+diff --git a/newton/_src/solvers/vbd/vbd_coupling_kernels.py b/newton/_src/solvers/vbd/vbd_coupling_kernels.py
+index bf2c8fbe..2562e998 100644
+--- a/newton/_src/solvers/vbd/vbd_coupling_kernels.py
++++ b/newton/_src/solvers/vbd/vbd_coupling_kernels.py
+@@ -13,17 +13,124 @@ from .particle_vbd_kernels import (
+     evaluate_edge_edge_contact_2_vertices,
+     evaluate_vertex_triangle_collision_force_hessian_4_vertices,
+ )
+-from .rigid_vbd_kernels import _eval_body_particle_contact
++from .rigid_vbd_kernels import (
++    RigidForceElementAdjacencyInfo,
++    _eval_body_particle_contact,
++    evaluate_joint_force_hessian,
++    get_body_adjacent_joint_id,
++    get_body_num_adjacent_joints,
++)
+ from .tri_mesh_collision import TriMeshCollisionInfo
+ 
+ wp.set_module_options({"enable_backward": False})
+ 
+ 
++@wp.kernel(enable_backward=False)
++def _harvest_vbd_proxy_joint_wrenches_kernel(
++    body_local_to_proxy_global: wp.array[int],
++    adjacency: RigidForceElementAdjacencyInfo,
++    body_q: wp.array[wp.transform],
++    body_q_prev: wp.array[wp.transform],
++    body_q_rest: wp.array[wp.transform],
++    body_com: wp.array[wp.vec3],
++    body_inv_mass: wp.array[float],
++    body_flags: wp.array[wp.int32],
++    proxy_flag: int,
++    joint_type: wp.array[int],
++    joint_enabled: wp.array[bool],
++    joint_parent: wp.array[int],
++    joint_child: wp.array[int],
++    joint_X_p: wp.array[wp.transform],
++    joint_X_c: wp.array[wp.transform],
++    joint_axis: wp.array[wp.vec3],
++    joint_qd_start: wp.array[int],
++    joint_target_q_start: wp.array[int],
++    joint_constraint_start: wp.array[int],
++    joint_penalty_k: wp.array[float],
++    joint_penalty_kd: wp.array[float],
++    joint_sigma_start: wp.array[wp.vec3],
++    joint_C_fric: wp.array[wp.vec3],
++    joint_target_ke: wp.array[float],
++    joint_target_kd: wp.array[float],
++    joint_target_q: wp.array[float],
++    joint_target_qd: wp.array[float],
++    joint_limit_lower: wp.array[float],
++    joint_limit_upper: wp.array[float],
++    joint_limit_ke: wp.array[float],
++    joint_limit_kd: wp.array[float],
++    joint_lambda_lin: wp.array[wp.vec3],
++    joint_lambda_ang: wp.array[wp.vec3],
++    joint_C0_lin: wp.array[wp.vec3],
++    joint_C0_ang: wp.array[wp.vec3],
++    joint_is_hard: wp.array[wp.int32],
++    avbd_alpha: float,
++    joint_dof_dim: wp.array2d[int],
++    joint_rest_angle: wp.array[float],
++    dt: float,
++    out_body_f: wp.array[wp.spatial_vector],
++):
++    """Accumulate reactions from proxy joints connected to dynamic non-proxy bodies."""
++    proxy_body = wp.tid()
++    proxy_global = body_local_to_proxy_global[proxy_body]
++    if proxy_global < 0:
++        return
++
++    joint_count = get_body_num_adjacent_joints(adjacency, proxy_body)
++    for joint_counter in range(joint_count):
++        joint = get_body_adjacent_joint_id(adjacency, proxy_body, joint_counter)
++        parent = joint_parent[joint]
++        child = joint_child[joint]
++        other = parent if child == proxy_body else child
++        if other < 0 or body_inv_mass[other] <= 0.0 or (body_flags[other] & proxy_flag) != 0:
++            continue
++
++        force, torque, _, _, _ = evaluate_joint_force_hessian(
++            proxy_body,
++            joint,
++            body_q,
++            body_q_prev,
++            body_q_rest,
++            body_com,
++            joint_type,
++            joint_enabled,
++            joint_parent,
++            joint_child,
++            joint_X_p,
++            joint_X_c,
++            joint_axis,
++            joint_qd_start,
++            joint_target_q_start,
++            joint_constraint_start,
++            joint_penalty_k,
++            joint_penalty_kd,
++            joint_sigma_start,
++            joint_C_fric,
++            joint_target_ke,
++            joint_target_kd,
++            joint_target_q,
++            joint_target_qd,
++            joint_limit_lower,
++            joint_limit_upper,
++            joint_limit_ke,
++            joint_limit_kd,
++            joint_lambda_lin,
++            joint_lambda_ang,
++            joint_C0_lin,
++            joint_C0_ang,
++            joint_is_hard,
++            avbd_alpha,
++            joint_dof_dim,
++            joint_rest_angle,
++            dt,
++        )
++        wp.atomic_add(out_body_f, proxy_global, wp.spatial_vector(force, torque))
++
++
+ @wp.kernel(enable_backward=False)
+ def _update_vbd_body_input_state_kernel(
+     dt: float,
+     body_flags: wp.array[wp.int32],
+-    kinematic_flag: int,
++    proxy_flag: int,
+     body_world: wp.array[wp.int32],
+     pose_rebaseline_mask: wp.array[wp.bool],
+     body_q: wp.array[wp.transform],
+@@ -40,7 +147,10 @@ def _update_vbd_body_input_state_kernel(
+         body_q_prev[local_body] = body_q[local_body]
+         return
+ 
+-    if (body_flags[local_body] & kinematic_flag) != 0:
++    # This hook is called after the coupled driver copies source poses into
++    # destination proxy bodies. Dynamic destination-owned bodies already carry
++    # VBD's valid pose history and must not be interpreted as teleports.
++    if (body_flags[local_body] & proxy_flag) == 0:
+         return
+ 
+     q_prev = body_q_prev[local_body]
+diff --git a/newton/tests/test_coupled_solver.py b/newton/tests/test_coupled_solver.py
+index 40b1bea0..7f75c0b2 100644
+--- a/newton/tests/test_coupled_solver.py
++++ b/newton/tests/test_coupled_solver.py
+@@ -1715,6 +1715,113 @@ def _coupled_vbd_reset_preserves_pose_history(test, device):
+ class TestSolverVBDCouplingHooks(unittest.TestCase):
+     """VBD-specific coupling hook behavior."""
+ 
++    def test_proxy_pose_notification_does_not_replay_dynamic_body_motion(self):
++        builder = newton.ModelBuilder(gravity=(0.0, 0.0, 0.0))
++        source_body = builder.add_body(mass=1.0, inertia=wp.mat33(np.eye(3)))
++        payload_body = builder.add_body(mass=1.0, inertia=wp.mat33(np.eye(3)))
++        builder.color()
++        model = builder.finalize(device="cpu")
++
++        coupled = SolverCoupledProxy(
++            model=model,
++            entries=[
++                SolverCoupled.Entry(name="source", solver=SolverSemiImplicit, bodies=[source_body]),
++                SolverCoupled.Entry(
++                    name="vbd",
++                    solver=lambda view: SolverVBD(view, iterations=8),
++                    bodies=[payload_body],
++                ),
++            ],
++            coupling=SolverCoupledProxy.Config(
++                proxies=[
++                    SolverCoupledProxy.Proxy(
++                        source="source",
++                        destination="vbd",
++                        bodies=[source_body],
++                        proxy_relaxation=0.0,
++                    )
++                ],
++                iterations=1,
++            ),
++        )
++        state_in = model.state()
++        state_out = model.state()
++        payload_force = state_in.body_f.numpy()
++        payload_force[payload_body, 0] = 1.0
++        state_in.body_f.assign(payload_force)
++        dt = 1.0 / 60.0
++
++        coupled.step(state_in, state_out, control=None, contacts=None, dt=dt)
++        state_in, state_out = state_out, state_in
++        state_in.clear_forces()
++        for _ in range(20):
++            coupled.step(state_in, state_out, control=None, contacts=None, dt=dt)
++            state_in, state_out = state_out, state_in
++            state_in.clear_forces()
++
++        payload_position = state_in.body_q.numpy()[payload_body, :3]
++        payload_speed = np.linalg.norm(state_in.body_qd.numpy()[payload_body, :3])
++        self.assertLess(np.linalg.norm(payload_position), 0.1)
++        self.assertLess(payload_speed, 1.0)
++
++    def test_proxy_body_harvests_fixed_joint_reaction(self):
++        builder = newton.ModelBuilder(gravity=(0.0, 0.0, 0.0))
++        source_body = builder.add_body(mass=1.0, inertia=wp.mat33(np.eye(3)))
++        proxy_body = builder.add_body(mass=1.0, inertia=wp.mat33(np.eye(3)))
++        loaded_body = builder.add_body(
++            xform=wp.transform(wp.vec3(0.1, 0.0, 0.0), wp.quat_identity()),
++            mass=1.0,
++            inertia=wp.mat33(np.eye(3)),
++        )
++        fixed_joint = builder.add_joint_fixed(
++            parent=proxy_body,
++            child=loaded_body,
++            parent_xform=wp.transform(wp.vec3(0.1, 0.0, 0.0), wp.quat_identity()),
++        )
++        builder.add_articulation([fixed_joint])
++        builder.color()
++        model = builder.finalize(device="cpu")
++
++        coupled = SolverCoupledProxy(
++            model=model,
++            entries=[
++                SolverCoupled.Entry(name="source", solver=SolverSemiImplicit, bodies=[source_body]),
++                SolverCoupled.Entry(
++                    name="vbd",
++                    solver=lambda view: SolverVBD(view, iterations=8),
++                    bodies=[loaded_body],
++                    joints=[fixed_joint],
++                ),
++            ],
++            coupling=SolverCoupledProxy.Config(
++                proxies=[
++                    SolverCoupledProxy.Proxy(
++                        source="source",
++                        destination="vbd",
++                        bodies=[source_body],
++                        proxy_bodies=[proxy_body],
++                    )
++                ],
++                iterations=1,
++            ),
++        )
++        state_in = model.state()
++        state_out = model.state()
++        loaded_force = state_in.body_f.numpy()
++        loaded_force[loaded_body, 1] = 1.0
++        state_in.body_f.assign(loaded_force)
++
++        coupled.step(state_in, state_out, control=None, contacts=None, dt=1.0 / 60.0)
++
++        feedback = coupled._proxy_mappings[0].coupling_forces.numpy()[proxy_body]
++        self.assertGreater(np.linalg.norm(feedback), 1.0e-6)
++        self.assertGreater(feedback[1], 0.0)
++
++        state_in, state_out = state_out, state_in
++        state_in.clear_forces()
++        coupled.step(state_in, state_out, control=None, contacts=None, dt=1.0 / 60.0)
++        self.assertGreater(state_out.body_qd.numpy()[source_body, 1], 1.0e-6)
++
+     def test_external_rigid_solver_harvests_particle_soft_contacts(self):
+         builder = newton.ModelBuilder(gravity=(0.0, 0.0, 0.0))
+         body = builder.add_body(mass=1.0, inertia=wp.mat33(np.eye(3)))
