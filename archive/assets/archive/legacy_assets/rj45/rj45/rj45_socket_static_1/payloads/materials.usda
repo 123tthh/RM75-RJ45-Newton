@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    doc = """Generated from Composed Stage of root layer /tmp/tmpooekugk3/rj45_socket_static.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rj45_socket_static_zo2ufxsz/usdex_rj45_socket_static/rj45_socket_static.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_rj45_socket_static_zo2ufxsz/temp_rj45_socket_static/rj45_socket_static.usd
+
+
+Generated from Composed Stage of root layer /home/gtk/tianji_netwon_ws/assets/rj45/rj45_socket_static_1/payloads/base.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "rj45_black"
+    {
+        color3f inputs:diffuseColor = (0.0015479876, 0.0015479876, 0.0015479876)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:displacement.connect = </Materials/rj45_black/PreviewSurface.outputs:displacement>
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/rj45_black/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/rj45_black.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/rj45_black.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/rj45_black.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/rj45_black.inputs:roughness>
+            token outputs:displacement
+            token outputs:surface
+        }
+    }
+}
+

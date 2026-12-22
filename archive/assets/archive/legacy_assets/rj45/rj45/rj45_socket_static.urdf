@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="rj45_socket_static">
+  <link name="socket_world" />
+  <link name="rj45_socket_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="rj45_socket.obj" />
+      </geometry>
+      <material name="rj45_black">
+        <color rgba="0.02 0.02 0.02 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="rj45_socket.obj" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="3.38141487e-06" ixy="0" ixz="0" iyy="1.83408158e-06" iyz="0" izz="3.87141651e-06" />
+    </inertial>
+  </link>
+  <joint name="rj45_socket_world_joint" type="fixed">
+    <parent link="socket_world" />
+    <child link="rj45_socket_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+</robot>
