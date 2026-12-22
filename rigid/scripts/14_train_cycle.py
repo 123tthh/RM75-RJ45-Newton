@@ -22,6 +22,8 @@ def evaluate(env, learner, o):
     env.episode_ids.clear()
     start = (env._plug_pose_w()[0] - env._cavity_entrance_center_w) * 1000
     direction = env.dir.clone()
+    if o.record:
+        env.trace = []
     learner.actor.eval()
     lag = learner.lag
     history = torch.zeros(
@@ -60,6 +62,15 @@ def evaluate(env, learner, o):
         mean_peak_cable_N=rows[:, 7].mean(),
         mean_peak_tau_Nm=rows[:, 8].mean(),
     )
+    if o.record:
+        arrays = {
+            k: torch.stack([frame[k] for frame in env.trace]).cpu().numpy()
+            for k in env.trace[0]
+        }
+        np.savez_compressed(
+            o.out / "cycle.npz", bodies=np.array(env.robot.body_names), **arrays
+        )
+        env.trace = None
     print("EVAL", summary)
     (o.out / "eval.json").write_text(
         json.dumps(
@@ -166,6 +177,14 @@ def main():
         action="store_true",
         help="Train five PPO controls in independent world groups",
     )
+    p.add_argument(
+        "--latch",
+        choices=["press", "blocked"],
+        help="Evaluation only. Enable reduced latch interlock",
+    )
+    p.add_argument(
+        "--record", action="store_true", help="Record pre-reset latch cycle states"
+    )
     add_launcher_args(p)
     o = p.parse_args()
     if (
@@ -182,6 +201,10 @@ def main():
         and not (o.checkpoint or o.suite or o.feed_only)
     ):
         p.error("SAC needs at least two iterations including random exploration")
+    if o.record and not o.latch:
+        p.error("--record requires --latch press or blocked")
+    if o.latch and (not o.checkpoint or o.grid or o.direct or o.suite):
+        p.error("Use --latch only with a single residual policy checkpoint")
     o.out.mkdir(parents=True, exist_ok=False)
     (o.out / "config.json").write_text(json.dumps(vars(o), default=str, indent=2))
     if o.grid and (
@@ -198,7 +221,13 @@ def main():
     cfg = cycle_config(Rj45InsertEnvCfg(), o.envs * (5 if o.grid else 1), o.seed)
     cfg.sim.device = o.device
     with launch_simulation(cfg, o):
-        env = JointCycle(cfg, o.offset_mm, o.mode, o.cable, o.mask, not o.direct)
+        if o.latch:
+            from rj45_newton.tasks.rj45_insert.latch_cycle import LatchCycle
+
+            env = LatchCycle(cfg, o.offset_mm, o.mode, o.cable, o.mask, not o.direct)
+            env.press_enabled = o.latch == "press"
+        else:
+            env = JointCycle(cfg, o.offset_mm, o.mode, o.cable, o.mask, not o.direct)
         try:
             env.compensate = o.compensate
             env.moment_gain = o.moment_gain

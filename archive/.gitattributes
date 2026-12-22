@@ -1,9 +1,0 @@
-# CAD exports and compiled USD payloads are source artifacts, not hand-edited text.
-*.STEP -text -diff
-*.STP -text -diff
-*.usd -text
-*.usdc -text -diff
-*.usdz -text -diff
-
-# Preserve generated USD formatting in archived importer output.
-assets/archive/**/*.usda whitespace=-blank-at-eof

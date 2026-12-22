@@ -136,6 +136,8 @@ class JointCycle(TouchEnv):
         self.midvel.add_(dt * ((far - force) / 0.002 + self.gravity - 3 * self.midvel))
         self.mid.add_(dt * self.midvel)
         force = force * self.cable
+        if hasattr(self,"tension"):
+            self.tension.copy_(force.norm(dim=1))
         self.peak_cable.copy_(torch.maximum(self.peak_cable, force.norm(dim=1)))
         wrench = torch.cat((force, torch.linalg.cross(self.attachment, force)), 1)
         self.pull.copy_((self._ee_jacobian().mT @ wrench.unsqueeze(-1)).squeeze(-1))
@@ -180,6 +182,8 @@ class JointCycle(TouchEnv):
         probing = self.phase > 0
         search = probing & (self.phase <= 14)
         pulling = self.dwell >= 18
+        if hasattr(self,"released"):
+            pulling &= self.released
         if self.residual:
             move[:, :2] = 0.42 * self.command[:, :2] * search[:, None]
             if self.moment_gain:
