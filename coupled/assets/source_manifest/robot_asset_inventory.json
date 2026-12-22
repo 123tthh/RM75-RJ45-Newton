@@ -1,0 +1,707 @@
+{
+  "all_inertial_and_limits_finite": true,
+  "all_meshes_resolve": true,
+  "arm_joint_candidates": [
+    "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_1",
+    "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_2",
+    "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_3",
+    "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_4",
+    "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_5",
+    "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_6",
+    "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_7"
+  ],
+  "asset_root": "/home/gtk/RM75_training_robot_asset",
+  "file_count": 28,
+  "files": [
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug.urdf",
+      "sha256": "3e4504d47736dd3d69ce2f6ea4ecdc4d8bb13643679c3a6ea8185e6d9c423bc1",
+      "size": 15098,
+      "suffix": ".urdf"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug.usda",
+      "sha256": "301550b40202d963bda13db55ada1f6b64b6a1aeb03ea070cebbea19168acc97",
+      "size": 1591,
+      "suffix": ".usda"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/mujoco.usda",
+      "sha256": "7a9f8d0b0843ed7d6602dd4fb9694420a13fca90a94dfc75f1b49e072799f6ed",
+      "size": 10977,
+      "suffix": ".usda"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/physics.usda",
+      "sha256": "3903d9d7498f8d174cfa85f9f3ef2ce03e351888d7dcacb44017828c5e542b63",
+      "size": 21465,
+      "suffix": ".usda"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/physx.usda",
+      "sha256": "628aef563ff97621236b1d2885e4d4b929ee128fbd8c62545c8319e8d2923215",
+      "size": 2621,
+      "suffix": ".usda"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/base.usda",
+      "sha256": "1ab08d5ba4f38310370104aef7bc3abd5d858780ced74fa55de5abae1821dd1b",
+      "size": 29042,
+      "suffix": ".usda"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/geometries.usd",
+      "sha256": "4ec57e0ea8db1a9f439de763af7cb3feac2d500b58ecdbb609f9ed5187a920df",
+      "size": 1896227,
+      "suffix": ".usd"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/instances.usda",
+      "sha256": "0c7a5471c63b111ddbc3de35592c4add8082cc7b04da5c876e5cdaf9c5b2c229",
+      "size": 17517,
+      "suffix": ".usda"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/materials.usda",
+      "sha256": "bdce6e74ae283fdd1abd15b147b9b806f17f30e8c5fd35d0c83df4c1797ada91",
+      "size": 5039,
+      "suffix": ".usda"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/robot.usda",
+      "sha256": "2869ce724b0ee2d56d9a38336f8da0f7407d42060cee0c2f1e0e600fae76eae8",
+      "size": 9624,
+      "suffix": ".usda"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/RM75_fixed_gripper.usd",
+      "sha256": "36a1f6309e428e1efa603a0621279444481c2ab2f5e423cebfa8fc76b6ddae3a",
+      "size": 5252,
+      "suffix": ".usd"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/4C2_Link1.STL",
+      "sha256": "565969cc8f0f34c14bde72ac0c8e998e99ed5b9930110540c7c7f4191f5a2ebf",
+      "size": 220084,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/4C2_Link2.STL",
+      "sha256": "5c0180c8a28383e0b2c64480557654797bff152f09bfb347cf66cfc5f58d3347",
+      "size": 257484,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/4C2_Link3.STL",
+      "sha256": "5a313290c6018110f1a30441cbc704324d7dee47714d645476b2234e7fc1d0dd",
+      "size": 256484,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/4C2_Link4.STL",
+      "sha256": "1c08ca5a6c5b1114c740a655fd2dd138e2ee517d4f093ea7dc26e858648c40e8",
+      "size": 220284,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/4C2_Link5.STL",
+      "sha256": "4df36899341bd2e0711b02f6c5e201889100180aa3f7b92420e945e80749b9e7",
+      "size": 329384,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/4C2_Link6.STL",
+      "sha256": "7c228ed122c3c3c3ca87623baf76d10ba7afa7f9587fb5c8a2622283b779984b",
+      "size": 329984,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/4C2_baselink.STL",
+      "sha256": "82e94130fb65f40f23283df358767e31a76bc023a02b4e05f43d5749c31bd11b",
+      "size": 2682984,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/base_link.STL",
+      "sha256": "1518ff4c95ec501172756540cc40f6a072a47ad84249259cb4c98c35d12cc37e",
+      "size": 368984,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/link_1.STL",
+      "sha256": "cde9bb9c6755ed79ab6b85476f3c9e1cda3176268ba7c96c14d65e07e7bac171",
+      "size": 189684,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/link_2.STL",
+      "sha256": "ad12b9f2fc80edbfbba9e12049c58a36aedddb78d58694f558b6b5ef7331faba",
+      "size": 190384,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/link_3.STL",
+      "sha256": "4a0b2f1193c05a2846fdd9b6c2333070b6b90957134bb3f22b3e3a67e305e227",
+      "size": 178184,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/link_4.STL",
+      "sha256": "5d903745e9369009ac064bc24c080d03f503b3386b8e14325a318cf8fde0959d",
+      "size": 185784,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/link_5.STL",
+      "sha256": "2fc93b2bc970eadca950afa3120129766e2bead60234c6d8752d3b223e407046",
+      "size": 184184,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/link_6.STL",
+      "sha256": "f9d0216056f7e1512858033163b0415973e1db573a1fee5af1609171967c043f",
+      "size": 195784,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/link_7.STL",
+      "sha256": "294a40c2511cef04a19cc147d2df9f2a5a4a11685fbb5d35a9148fdf84bf9786",
+      "size": 313284,
+      "suffix": ".stl"
+    },
+    {
+      "relative_path": "RM75_FIXED_GRIPPER/meshes/rj45_plug.obj",
+      "sha256": "2ba0d1eacea5c6335ce080853e69371a751deb25b4f78ba5631aba337aa485dd",
+      "size": 59113,
+      "suffix": ".obj"
+    },
+    {
+      "relative_path": "scenes/RM75_fixed_gripper.usd",
+      "sha256": "fc57bfb6bcd062c91cacbaad34d39f393732c735a5b3ddb95f4fa5671f929c90",
+      "size": 805,
+      "suffix": ".usd"
+    }
+  ],
+  "main_urdf": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug.urdf",
+  "main_usd_candidates": [
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug.usda",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/mujoco.usda",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/physics.usda",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/physx.usda",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/base.usda",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/geometries.usd",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/instances.usda",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/materials.usda",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/robot.usda",
+    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/RM75_fixed_gripper.usd",
+    "/home/gtk/RM75_training_robot_asset/scenes/RM75_fixed_gripper.usd"
+  ],
+  "old_plug_removal_candidates": {
+    "joints": [
+      "EG2-4C2_rigid-rj45_plug"
+    ],
+    "links": [
+      "rj45_plug"
+    ],
+    "meshes": [
+      "meshes/rj45_plug.obj"
+    ]
+  },
+  "source_is_read_only": true,
+  "tool_body_candidates": [
+    "4C2_rigid_body",
+    "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7"
+  ],
+  "urdf_assets": [
+    {
+      "arm_joint_candidates": [
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_1",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_2",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_3",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_4",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_5",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_6",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_7"
+      ],
+      "finite_errors": [],
+      "gripper_body_candidates": [
+        "4C2_rigid_body",
+        "RM75_6F_EG2_4C2_rj45_plug",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7"
+      ],
+      "joint_count": 9,
+      "joints": [
+        {
+          "child": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1",
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_1",
+          "origin_rpy": "0 0 0",
+          "origin_xyz": "0 0 0.2405",
+          "parent": "RM75_6F_EG2_4C2_rj45_plug",
+          "type": "revolute"
+        },
+        {
+          "child": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2",
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_2",
+          "origin_rpy": "-1.5708 0 0",
+          "origin_xyz": "0 0 0",
+          "parent": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1",
+          "type": "revolute"
+        },
+        {
+          "child": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3",
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_3",
+          "origin_rpy": "1.5708 0 0",
+          "origin_xyz": "0 -0.256 0",
+          "parent": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2",
+          "type": "revolute"
+        },
+        {
+          "child": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4",
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_4",
+          "origin_rpy": "-1.5708 0 0",
+          "origin_xyz": "0 0 0",
+          "parent": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3",
+          "type": "revolute"
+        },
+        {
+          "child": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5",
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_5",
+          "origin_rpy": "1.5708 0 0",
+          "origin_xyz": "0 -0.21 0",
+          "parent": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4",
+          "type": "revolute"
+        },
+        {
+          "child": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6",
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_6",
+          "origin_rpy": "-1.5708 0 0",
+          "origin_xyz": "0 0 0",
+          "parent": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5",
+          "type": "revolute"
+        },
+        {
+          "child": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7",
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_joint_7",
+          "origin_rpy": "1.5708 0 0",
+          "origin_xyz": "0 -0.1725 0",
+          "parent": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6",
+          "type": "revolute"
+        },
+        {
+          "child": "4C2_rigid_body",
+          "name": "Arm_to_gripper",
+          "origin_rpy": "0 0 1.5707963",
+          "origin_xyz": "0 0 0",
+          "parent": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7",
+          "type": "fixed"
+        },
+        {
+          "child": "rj45_plug",
+          "name": "EG2-4C2_rigid-rj45_plug",
+          "origin_rpy": "1.5707963 0 0",
+          "origin_xyz": "0 0 0.15",
+          "parent": "4C2_rigid_body",
+          "type": "fixed"
+        }
+      ],
+      "link_count": 10,
+      "links": [
+        {
+          "meshes": [
+            "meshes/4C2_baselink.STL",
+            "meshes/4C2_Link1.STL",
+            "meshes/4C2_Link2.STL",
+            "meshes/4C2_Link3.STL",
+            "meshes/4C2_Link4.STL",
+            "meshes/4C2_Link5.STL",
+            "meshes/4C2_Link6.STL",
+            "meshes/4C2_baselink.STL",
+            "meshes/4C2_Link1.STL",
+            "meshes/4C2_Link2.STL",
+            "meshes/4C2_Link3.STL",
+            "meshes/4C2_Link4.STL",
+            "meshes/4C2_Link5.STL",
+            "meshes/4C2_Link6.STL"
+          ],
+          "name": "4C2_rigid_body"
+        },
+        {
+          "meshes": [
+            "meshes/base_link.STL",
+            "meshes/base_link.STL"
+          ],
+          "name": "RM75_6F_EG2_4C2_rj45_plug"
+        },
+        {
+          "meshes": [
+            "meshes/link_1.STL",
+            "meshes/link_1.STL"
+          ],
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1"
+        },
+        {
+          "meshes": [
+            "meshes/link_2.STL",
+            "meshes/link_2.STL"
+          ],
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2"
+        },
+        {
+          "meshes": [
+            "meshes/link_3.STL",
+            "meshes/link_3.STL"
+          ],
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3"
+        },
+        {
+          "meshes": [
+            "meshes/link_4.STL",
+            "meshes/link_4.STL"
+          ],
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4"
+        },
+        {
+          "meshes": [
+            "meshes/link_5.STL",
+            "meshes/link_5.STL"
+          ],
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5"
+        },
+        {
+          "meshes": [
+            "meshes/link_6.STL",
+            "meshes/link_6.STL"
+          ],
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6"
+        },
+        {
+          "meshes": [
+            "meshes/link_7.STL",
+            "meshes/link_7.STL"
+          ],
+          "name": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7"
+        },
+        {
+          "meshes": [
+            "meshes/rj45_plug.obj"
+          ],
+          "name": "rj45_plug"
+        }
+      ],
+      "meshes": [
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_baselink.STL",
+          "uri": "meshes/4C2_baselink.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link1.STL",
+          "uri": "meshes/4C2_Link1.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link2.STL",
+          "uri": "meshes/4C2_Link2.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link3.STL",
+          "uri": "meshes/4C2_Link3.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link4.STL",
+          "uri": "meshes/4C2_Link4.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link5.STL",
+          "uri": "meshes/4C2_Link5.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link6.STL",
+          "uri": "meshes/4C2_Link6.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_baselink.STL",
+          "uri": "meshes/4C2_baselink.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link1.STL",
+          "uri": "meshes/4C2_Link1.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link2.STL",
+          "uri": "meshes/4C2_Link2.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link3.STL",
+          "uri": "meshes/4C2_Link3.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link4.STL",
+          "uri": "meshes/4C2_Link4.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link5.STL",
+          "uri": "meshes/4C2_Link5.STL"
+        },
+        {
+          "exists": true,
+          "link": "4C2_rigid_body",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/4C2_Link6.STL",
+          "uri": "meshes/4C2_Link6.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/base_link.STL",
+          "uri": "meshes/base_link.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/base_link.STL",
+          "uri": "meshes/base_link.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_1.STL",
+          "uri": "meshes/link_1.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_1.STL",
+          "uri": "meshes/link_1.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_2.STL",
+          "uri": "meshes/link_2.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_2.STL",
+          "uri": "meshes/link_2.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_3.STL",
+          "uri": "meshes/link_3.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_3.STL",
+          "uri": "meshes/link_3.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_4.STL",
+          "uri": "meshes/link_4.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_4.STL",
+          "uri": "meshes/link_4.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_5.STL",
+          "uri": "meshes/link_5.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_5.STL",
+          "uri": "meshes/link_5.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_6.STL",
+          "uri": "meshes/link_6.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_6.STL",
+          "uri": "meshes/link_6.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_7.STL",
+          "uri": "meshes/link_7.STL"
+        },
+        {
+          "exists": true,
+          "link": "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/link_7.STL",
+          "uri": "meshes/link_7.STL"
+        },
+        {
+          "exists": true,
+          "link": "rj45_plug",
+          "resolved": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/meshes/rj45_plug.obj",
+          "uri": "meshes/rj45_plug.obj"
+        }
+      ],
+      "old_plug_joint_candidates": [
+        {
+          "child": "rj45_plug",
+          "name": "EG2-4C2_rigid-rj45_plug",
+          "origin_rpy": "1.5707963 0 0",
+          "origin_xyz": "0 0 0.15",
+          "parent": "4C2_rigid_body",
+          "type": "fixed"
+        }
+      ],
+      "old_plug_link_candidates": [
+        "rj45_plug"
+      ],
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug.urdf",
+      "revolute_joint_count": 7,
+      "robot_name": "EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "tool_body_candidates": [
+        "4C2_rigid_body",
+        "RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7"
+      ],
+      "unresolved_mesh_count": 0
+    }
+  ],
+  "usd_assets": [
+    {
+      "default_prim": "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "old_plug_prim_candidates": [],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug.usda",
+      "prim_count": 0
+    },
+    {
+      "default_prim": "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "old_plug_prim_candidates": [],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/mujoco.usda",
+      "prim_count": 0
+    },
+    {
+      "default_prim": "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "old_plug_prim_candidates": [],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/physics.usda",
+      "prim_count": 0
+    },
+    {
+      "default_prim": "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "old_plug_prim_candidates": [],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/Physics/physx.usda",
+      "prim_count": 0
+    },
+    {
+      "default_prim": "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "old_plug_prim_candidates": [
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7",
+        "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug/Geometry/RM75_6F_EG2_4C2_rj45_plug/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_1/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_2/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_3/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_4/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_5/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_6/RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7/tn__4C2_rigid_body_/rj45_plug"
+      ],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/base.usda",
+      "prim_count": 45
+    },
+    {
+      "default_prim": null,
+      "old_plug_prim_candidates": [
+        "/Geometries/rj45_plug",
+        "/Geometries/rj45_plug/rj45_plug"
+      ],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/geometries.usd",
+      "prim_count": 33
+    },
+    {
+      "default_prim": null,
+      "old_plug_prim_candidates": [
+        "/Instances/rj45_plug",
+        "/Instances/rj45_plug/rj45_plug",
+        "/Instances/rj45_plug/VisualMaterials/comp_rj45_plug_base_link_mat"
+      ],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/instances.usda",
+      "prim_count": 95
+    },
+    {
+      "default_prim": null,
+      "old_plug_prim_candidates": [
+        "/Materials/comp_rj45_plug_base_link_mat"
+      ],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/materials.usda",
+      "prim_count": 7
+    },
+    {
+      "default_prim": "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "old_plug_prim_candidates": [],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug_3/payloads/robot.usda",
+      "prim_count": 0
+    },
+    {
+      "default_prim": "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "old_plug_prim_candidates": [],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/RM75_fixed_gripper.usd",
+      "prim_count": 7
+    },
+    {
+      "default_prim": "/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug",
+      "old_plug_prim_candidates": [],
+      "open_error": null,
+      "path": "/home/gtk/RM75_training_robot_asset/scenes/RM75_fixed_gripper.usd",
+      "prim_count": 0
+    }
+  ]
+}

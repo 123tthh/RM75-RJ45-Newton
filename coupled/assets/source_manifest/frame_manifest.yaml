@@ -1,0 +1,41 @@
+plug_tip_axis_local:
+- 0.0
+- -1.0
+- 0.0
+socket_insertion_axis_local:
+- 0.0
+- -1.0
+- 0.0
+canonical_insertion_axis_world:
+- 0.0
+- -1.0
+- 0.0
+insertion_travel_axis_world:
+- 0.0
+- 1.0
+- 0.0
+plug_mount_T_tool:
+- 0.0
+- 0.0
+- 0.15
+- 0.70710678
+- 0.0
+- 0.0
+- 0.70710678
+cable_root_T_plug:
+- 3.637978807091713e-11
+- -0.013508727250155061
+- -0.0006499998271465302
+- 0.0
+- 0.0
+- 0.0
+- 1.0
+latch_axis_plug:
+- -1.0
+- 0.0
+- 0.0
+measurement_evidence:
+  plug_bbox_tail_side: -Y
+  cable_curve_root_side: -Y
+  upstream_example_plug_offset_world_y_m: -0.025
+  axis_sign_convention: outward/preinsert axis; insertion travel is its negative

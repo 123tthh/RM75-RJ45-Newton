@@ -1,0 +1,413 @@
+source_urdf: /home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug.urdf
+source_urdf_sha256: 3e4504d47736dd3d69ce2f6ea4ecdc4d8bb13643679c3a6ea8185e6d9c423bc1
+runtime_urdf: /home/gtk/newton_rm75_ws/RM75_rj45_newton_coupled_rl/assets/runtime/robot/rm75_gripper_no_plug.urdf
+runtime_urdf_sha256: ef0768d90a62b1d19dbb16244846ef5c1b59593ed79707046512b6b3d6060e67
+runtime_format: URDF for Newton ModelBuilder.add_urdf
+old_plug_links_removed:
+- rj45_plug
+old_plug_joints_removed:
+- name: EG2-4C2_rigid-rj45_plug
+  type: fixed
+  parent: 4C2_baselink
+  child: rj45_plug
+  xyz:
+  - 0.0
+  - 0.0
+  - 0.15
+  rpy:
+  - 1.5707963
+  - 0.0
+  - 0.0
+  quat_xyzw:
+  - 0.70710678
+  - 0.0
+  - 0.0
+  - 0.70710678
+old_plug_geometry_count: 0
+tool_body: 4C2_baselink
+mount_link: rj45_mount
+plug_mount_T_tool_xyzw:
+- 0.0
+- 0.0
+- 0.15
+- 0.70710678
+- 0.0
+- 0.0
+- 0.70710678
+copied_meshes:
+- gripper/collision/4C2_Link1_col.STL
+- gripper/collision/4C2_Link2_col.STL
+- gripper/collision/4C2_Link3_col.STL
+- gripper/collision/4C2_Link4_col.STL
+- gripper/collision/4C2_Link5_col.STL
+- gripper/collision/4C2_Link6_col.STL
+- gripper/collision/4C2_baselink_col.STL
+- gripper/meshes/4C2_Link1.STL
+- gripper/meshes/4C2_Link2.STL
+- gripper/meshes/4C2_Link3.STL
+- gripper/meshes/4C2_Link4.STL
+- gripper/meshes/4C2_Link5.STL
+- gripper/meshes/4C2_Link6.STL
+- gripper/meshes/4C2_baselink.STL
+- meshes/base_link.STL
+- meshes/link_1.STL
+- meshes/link_2.STL
+- meshes/link_3.STL
+- meshes/link_4.STL
+- meshes/link_5.STL
+- meshes/link_6.STL
+- meshes/link_7.STL
+movable_gripper:
+  kinematics_urdf: /home/gtk/rj45_newton_insertion/assets/archive/legacy_assets/gripper/inspire_description/EG2-4C2.urdf
+  kinematics_urdf_sha256: 3202654541035fcaf438677366adffea6247ecb542e7d8bcbb643494ffb0aa43
+  shape_urdf: /home/gtk/rj45_newton_insertion/assets/archive/legacy_assets/gripper/claude_urdf/else/EG2-4C2.urdf
+  shape_urdf_sha256: ffb2c4917a3eeb75c3c6e75643c979f313adbad26364171b5d5d339b4463e699
+  attachment_parent: RM75_6F_EG2_4C2_rj45_plug_RM75_6F_EG2_4C2_rj45_plug_link_7
+  source_attachment_origin:
+    xyz: 0 0 0
+    rpy: 0 0 1.5707963
+    quat_xyzw: 0 0 0.70710678 0.70710678
+  attachment_origin:
+    xyz: 0 0 0.0158452993
+    rpy: 0 0 1.5707963
+    quat_xyzw: 0 0 0.70710678 0.70710678
+  attachment_clearance_z_m: 0.0
+  attachment_surface_offset_z_m: 0.015845299265384583
+  parent_mount_surface_z_m: 7.94887533572819e-09
+  gripper_base_bottom_z_m: -0.015845291316509247
+  flange_mesh_included: false
+  flange_note: No separate flange mesh was supplied; baselink is raised so its lower
+    mounting plane is flush with Link7.
+  leader_joint: 4C2_Joint1
+  source_joint_signatures:
+  - name: 4C2_Joint1
+    type: revolute
+    parent: 4C2_baselink
+    child: 4C2_Link1
+    origin_xyz:
+    - -0.04
+    - -0.009
+    - 0.079
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: 0.0
+    limit_upper: 0.82
+    mimic: null
+  - name: 4C2_Joint5
+    type: revolute
+    parent: 4C2_Link1
+    child: 4C2_Link5
+    origin_xyz:
+    - 0.0223
+    - 0.003
+    - 0.035591
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - 1.0
+    - 0.0
+    limit_lower: 0.0
+    limit_upper: 0.82
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: 1.0
+      offset: 0.0
+  - name: 4C2_Joint2
+    type: revolute
+    parent: 4C2_baselink
+    child: 4C2_Link2
+    origin_xyz:
+    - -0.03
+    - -0.009
+    - 0.081
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: 0.0
+    limit_upper: 0.82
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: 1.0
+      offset: 0.0
+  - name: 4C2_Joint3
+    type: revolute
+    parent: 4C2_baselink
+    child: 4C2_Link3
+    origin_xyz:
+    - 0.03
+    - -0.009
+    - 0.081
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: -0.82
+    limit_upper: 0.0
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: -1.0
+      offset: 0.0
+  - name: 4C2_Joint4
+    type: revolute
+    parent: 4C2_baselink
+    child: 4C2_Link4
+    origin_xyz:
+    - 0.04
+    - -0.009
+    - 0.079
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: -0.82
+    limit_upper: 0.0
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: -1.0
+      offset: 0.0
+  - name: 4C2_Joint6
+    type: revolute
+    parent: 4C2_Link4
+    child: 4C2_Link6
+    origin_xyz:
+    - -0.0223
+    - 0.003
+    - 0.035591
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: 0.0
+    limit_upper: 0.82
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: 1.0
+      offset: 0.0
+  runtime_joint_signatures:
+  - name: 4C2_Joint1
+    type: revolute
+    parent: 4C2_baselink
+    child: 4C2_Link1
+    origin_xyz:
+    - -0.04
+    - -0.009
+    - 0.079
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: 0.0
+    limit_upper: 0.82
+    mimic: null
+  - name: 4C2_Joint5
+    type: revolute
+    parent: 4C2_Link1
+    child: 4C2_Link5
+    origin_xyz:
+    - 0.0223
+    - 0.003
+    - 0.035591
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - 1.0
+    - 0.0
+    limit_lower: 0.0
+    limit_upper: 0.82
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: 1.0
+      offset: 0.0
+  - name: 4C2_Joint2
+    type: revolute
+    parent: 4C2_baselink
+    child: 4C2_Link2
+    origin_xyz:
+    - -0.03
+    - -0.009
+    - 0.081
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: 0.0
+    limit_upper: 0.82
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: 1.0
+      offset: 0.0
+  - name: 4C2_Joint3
+    type: revolute
+    parent: 4C2_baselink
+    child: 4C2_Link3
+    origin_xyz:
+    - 0.03
+    - -0.009
+    - 0.081
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: -0.82
+    limit_upper: 0.0
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: -1.0
+      offset: 0.0
+  - name: 4C2_Joint4
+    type: revolute
+    parent: 4C2_baselink
+    child: 4C2_Link4
+    origin_xyz:
+    - 0.04
+    - -0.009
+    - 0.079
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: -0.82
+    limit_upper: 0.0
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: -1.0
+      offset: 0.0
+  - name: 4C2_Joint6
+    type: revolute
+    parent: 4C2_Link4
+    child: 4C2_Link6
+    origin_xyz:
+    - -0.0223
+    - 0.003
+    - 0.035591
+    origin_rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    axis:
+    - 0.0
+    - -1.0
+    - 0.0
+    limit_lower: 0.0
+    limit_upper: 0.82
+    mimic:
+      joint: 4C2_Joint1
+      multiplier: 1.0
+      offset: 0.0
+  command_convention:
+    closed_rad: 0.0
+    open_rad: 0.82
+  step_assembly_pose_rad: 0.8264449509573455
+  mesh_origin_method: Full rigid transform inv(T_link(q_step)) @ T_link(q=0); q_step
+    is calibrated from opposing-pad contact at q=0.
+  mesh_origin_transforms:
+    4C2_baselink:
+      xyz_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rpy_rad:
+      - 0.0
+      - -0.0
+      - 0.0
+    4C2_Link1:
+      xyz_m:
+      - 3.469446951953614e-18
+      - 0.0
+      - 0.0
+      rpy_rad:
+      - 0.0
+      - 0.8264449509573456
+      - 0.0
+    4C2_Link5:
+      xyz_m:
+      - 0.033370023484325835
+      - 0.0
+      - -0.004923983167421847
+      rpy_rad:
+      - 0.0
+      - -2.7612937700982944e-17
+      - 0.0
+    4C2_Link2:
+      xyz_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rpy_rad:
+      - 0.0
+      - 0.8264449509573456
+      - 0.0
+    4C2_Link3:
+      xyz_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      rpy_rad:
+      - 0.0
+      - -0.8264449509573456
+      - 0.0
+    4C2_Link4:
+      xyz_m:
+      - -3.469446951953614e-18
+      - 0.0
+      - 0.0
+      rpy_rad:
+      - 0.0
+      - -0.8264449509573456
+      - 0.0
+    4C2_Link6:
+      xyz_m:
+      - -0.033370023484325835
+      - 0.0
+      - -0.004923983167421847
+      rpy_rad:
+      - 0.0
+      - 2.7612937700982944e-17
+      - 0.0
+  visual_mesh_root: /home/gtk/rj45_newton_insertion/assets/archive/legacy_assets/gripper/claude_urdf/else/meshes
+  collision_mesh_root: /home/gtk/rj45_newton_insertion/assets/archive/legacy_assets/gripper/claude_urdf/else/collision

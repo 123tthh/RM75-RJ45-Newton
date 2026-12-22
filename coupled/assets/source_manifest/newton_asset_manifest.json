@@ -1,0 +1,106 @@
+{
+  "example_sha256": "80982350c96f6e99e75b87bdca5da54113b5883ec63fff49da7458e79b13d300",
+  "newton_commit": "81cdcfc2dd89f8b7285e32b5e3853092a97fa6f9",
+  "newton_version": "1.5.0.dev0",
+  "source_example": "/home/gtk/newton_rm75_ws/external/IsaacLab/env_isaaclab/lib/python3.12/site-packages/newton/examples/contacts/example_contacts_rj45_plug.py",
+  "source_usd": "/home/gtk/newton_rm75_ws/external/IsaacLab/env_isaaclab/lib/python3.12/site-packages/newton/examples/assets/rj45_plug.usd",
+  "stage": {
+    "cable_curve_point_count": 36,
+    "default_prim": "/World",
+    "meters_per_unit": 1.0,
+    "prims": {
+      "/World/CableCurve": {
+        "canonical_transform_xyzw": [
+          0.0,
+          -0.0005000000237487257,
+          0.011528749018907547,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "curve_vertex_counts": [
+          36
+        ],
+        "point_count": 36,
+        "type": "BasisCurves"
+      },
+      "/World/Latch": {
+        "bbox_max": [
+          0.0031399999279528856,
+          0.00029724836349487305,
+          0.004984251223504543
+        ],
+        "bbox_min": [
+          -0.0031399999279528856,
+          -0.013602763414382935,
+          -2.3283064365386963e-09
+        ],
+        "canonical_transform_xyzw": [
+          0.0,
+          -0.006512219086289406,
+          0.014877867884933949,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "triangle_count": 122,
+        "type": "Mesh",
+        "vertex_count": 141
+      },
+      "/World/Plug": {
+        "bbox_max": [
+          0.007089994847774506,
+          0.0009999941103160381,
+          0.0046499986201524734
+        ],
+        "bbox_min": [
+          -0.007089994847774506,
+          -0.043599989265203476,
+          -0.005849999841302633
+        ],
+        "canonical_transform_xyzw": [
+          0.0,
+          -0.0037149800918996334,
+          0.010849999263882637,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "triangle_count": 1654,
+        "type": "Mesh",
+        "vertex_count": 1679
+      },
+      "/World/Socket": {
+        "bbox_max": [
+          0.008349999785423279,
+          0.012749999761581421,
+          0.006349992007017136
+        ],
+        "bbox_min": [
+          -0.008349999785423279,
+          -0.012749999761581421,
+          -0.006349992007017136
+        ],
+        "canonical_transform_xyzw": [
+          0.0,
+          0.0,
+          0.011653749272227287,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "triangle_count": 230,
+        "type": "Mesh",
+        "vertex_count": 254
+      }
+    },
+    "up_axis": "Z"
+  },
+  "usd_sha256": "50c95bcfb63544777f9148d548aac6f16b62f65cacbaaa9316453d579de4b4fa",
+  "vendored_example": "assets/vendor/newton_rj45/example_contacts_rj45_plug.py",
+  "vendored_usd": "assets/vendor/newton_rj45/rj45_plug.usd"
+}
