@@ -1,6 +1,8 @@
 # RM75 网口试触插入
 
-本项目保留了两个源仓库的提交历史。 `rigid/` 来自 RJ45-Newton-Insertion 的 795bf4a，使用固定夹爪与插头，承担本次试触训练。 `coupled/` 来自 RM75-Newton-RL 的 5efb194，含可动夹爪、线缆、卡扣和 VBD 耦合。两套资产的几何、观测和成功条件有差异，不能互换权重。
+本项目保留了三个源仓库的提交历史。 `rigid/` 来自 RJ45-Newton-Insertion 的 795bf4a，使用固定夹爪与插头，承担本次试触训练。 `coupled/` 来自 RM75-Newton-RL 的 5efb194，含可动夹爪、线缆、卡扣和 VBD 耦合。两套资产的几何、观测和成功条件有差异，不能互换权重。
+
+[archive/](archive/) 完整合入 [RM75_rj45_newton_insertion](https://github.com/123tthh/RM75_rj45_newton_insertion) 的 56e870d，包括[历史实验](archive/工作内容/项目总结.md)、[越界分析](archive/docs/OOB_ANALYSIS_2026-07-29.md)、相机场景与调试脚本。此目录仅用于追溯历史，运行时使用 rigid 和 coupled。旧评估脚本可能在自动重置后读取成功状态。
 
 本机运行环境为 Conda `isaaclab-3.0.0`，Python 3.12、Newton 1.6.1、Warp 1.17.0、RSL-RL 5.5.1 和 RTX 5090。统一入口使用该环境的 Python，可用 `CONDA_PREFIX_RM75` 改写环境路径。没有修改安装包。
 
