@@ -1,4 +1,10 @@
-# RM75 网口试触插入
+# RM75 网口主动试触与插拔
+
+**[七轴关节力矩反馈实验](results/joint/README.md)** 使用 Newton 碰撞反力和网线牵引训练插入、保持、拔出。含前馈及 LSTM 版本的 PPO 和 SAC、Transformer、对称与非对称 Critic、残差控制、阻抗和导纳对照。已禁用插头触觉传感器。当前为无锁扣的刚性固定抓持任务，线缆采用降阶动力学。
+
+[带线配对结果](results/joint/paired.md) 中，Transformer-PPO 使用关节外载补偿后完成 218/256 次插拔，关闭补偿时为 55/256。每项只有一个训练种子。
+
+下文的 248/256 和两段视频是早期任务记录。新实验的观测、动力学、成功条件和权重均不同。
 
 本项目保留了三个源仓库的提交历史。 `rigid/` 来自 RJ45-Newton-Insertion 的 795bf4a，使用固定夹爪与插头，承担本次试触训练。 `coupled/` 来自 RM75-Newton-RL 的 5efb194，含可动夹爪、线缆、卡扣和 VBD 耦合。两套资产的几何、观测和成功条件有差异，不能互换权重。
 
@@ -6,14 +12,14 @@
 
 本机运行环境为 Conda `isaaclab-3.0.0`，Python 3.12、Newton 1.6.1、Warp 1.17.0、RSL-RL 5.5.1 和 RTX 5090。统一入口使用该环境的 Python，可用 `CONDA_PREFIX_RM75` 改写环境路径。没有修改安装包。
 
-## 视频和策略
+## 早期视频和策略
 
 - [PPO 试触对照回放](media/RM75_RJ45_PPO.mp4) 展示种子 123 的第 1 号并行环境，选择了触觉成功、屏蔽后超时的案例。使用 Newton 每步刚体位姿与力读数，离线渲染，四分之一速度。两侧结束时间不同，左侧成功后冻结末帧。力曲线是仿真测量，两侧都记录，右侧策略收不到力和压力差。
 - [完整插拔演示](media/RM75_RJ45_Newton.mp4) 使用 Newton 逐帧正运动学和逆解轨迹。夹爪固定在抓持角，线缆与卡扣按脚本显示。9.035 mm 为插头参考点深度。这段演示不验证接触、解锁或拔出力。两个视频都使用 MuJoCo 离屏绘制。
 - [试触模型](results/probe_99.pt) 对应训练种子 42，128 个环境 × 64 步 × 100 轮。仅用于上述 rigid 近孔试触配置。训练运行后，曲线和中间检查点保存在指定输出目录，例如 `outputs/probe100/`。本地生成的 outputs 不纳入版本控制。
 - [逐组汇总和失败样本编号](results/paired.json) 由 summarize.py 从原始回放校验生成。
 
-## 试触控制
+## 早期虚拟触觉试触控制
 
 策略代码在 [touch_env.py](rigid/source/rj45_newton/tasks/rj45_insert/touch_env.py)。`--probe` 开启试触。控制周期为 1/60 秒。先以约 2.5 mm 的初始高度接近，入口附近接触力超过 0.05 N 且从起点下行小于 4 mm 时触发 18 步卸力与横移窗口。抬升时序由控制器预设，PPO 输出横向两轴修正和下压速度调节，姿态由逆运动学保持。接触后不持续积累下压目标。
 
@@ -33,7 +39,7 @@
 
 当前 PPO 使用独立的策略网络和价值网络，属于 Actor-Critic 架构。[训练脚本](rigid/scripts/12_train_touch.py) 将策略观测分给 actor，将额外的仿真信息分给 critic。
 
-[旧 SAC 入口](coupled/scripts/18_train_sac_direct.py) 对应带线任务。原始报告记录了启动异常，当前测试环境也缺少 stable_baselines3。两个旧入口直接构造 DirectRLEnv 基类，配置类也未从包顶层导出。实际任务应通过 [Gym 注册入口](coupled/source/rm75_rj45_coupled/tasks/rj45_insert/__init__.py) 或具体环境类创建。目前没有同一试触环境、同一交互预算下的 SAC 对照结果。原仓库中关于算法优劣的描述应视为历史假设。
+[旧 SAC 入口](coupled/scripts/18_train_sac_direct.py) 对应带线任务。原始报告记录了启动异常，当前测试环境也缺少 stable_baselines3。两个旧入口直接构造 DirectRLEnv 基类，配置类也未从包顶层导出。实际任务应通过 [Gym 注册入口](coupled/source/rm75_rj45_coupled/tasks/rj45_insert/__init__.py) 或具体环境类创建。新实验在独立的关节反馈环境里用 PyTorch 实现了同预算的 PPO 和 SAC 对照。原仓库中关于算法优劣的描述应视为历史假设。
 
 ## 复现
 

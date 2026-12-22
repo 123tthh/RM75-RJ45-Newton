@@ -317,8 +317,9 @@ class Rj45InsertEnv(DirectRLEnv):
         if self.device == "cpu":
             self.scene.filter_collisions(global_prim_paths=[])
         self.scene.articulations["robot"] = self.robot
-        self._contact_sensor = ContactSensor(self.cfg.contact_sensor)
-        self.scene.sensors["plug_contact"] = self._contact_sensor
+        if getattr(self, "use_plug_sensor", True):
+            self._contact_sensor = ContactSensor(self.cfg.contact_sensor)
+            self.scene.sensors["plug_contact"] = self._contact_sensor
         sim_utils.DomeLightCfg(intensity=2000.0).func("/World/Light", sim_utils.DomeLightCfg(intensity=2000.0))
         # 选用的机器人资产已含夹爪和 plug 固定关节，绝不可再对 plug 做运动学同步。
 
