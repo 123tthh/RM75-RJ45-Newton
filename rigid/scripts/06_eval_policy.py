@@ -15,7 +15,7 @@ import json
 import os
 from pathlib import Path
 
-from isaaclab.app import AppLauncher
+from isaaclab.app import add_launcher_args, launch_simulation
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--task", type=str, default="Isaac-Rj45-Newton-Insert-Direct-v0")
@@ -26,7 +26,7 @@ parser.add_argument("--episodes", type=int, default=20)
 parser.add_argument("--seed", type=int, default=42)
 parser.add_argument("--max_steps", type=int, default=20000)
 parser.add_argument("--gui", action="store_true", help="Open the local Isaac Lab Kit GUI via '--viz kit'.")
-AppLauncher.add_app_launcher_args(parser)
+add_launcher_args(parser)
 args_cli = parser.parse_args()
 
 if args_cli.gui:
@@ -35,8 +35,7 @@ if args_cli.gui:
     args_cli.visualizer = ["kit"]
     args_cli.visualizer_explicit = True
 
-app_launcher = AppLauncher(args_cli)
-simulation_app = app_launcher.app
+
 
 import gymnasium as gym
 import torch
@@ -208,7 +207,8 @@ def main() -> None:
     agent_cfg = handle_deprecated_rsl_rl_cfg(agent_cfg, metadata.version("rsl-rl-lib"))
     agent_cfg.device = args_cli.device
 
-    try:
+    env_cfg.seed = args_cli.seed
+    with launch_simulation(env_cfg, args_cli):
         for checkpoint_arg in args_cli.checkpoints:
             # Keep one Isaac Lab environment per checkpoint. Reusing the same wrapped environment
             # across multiple OnPolicyRunner constructions has caused Isaac context cleanup during
@@ -223,8 +223,7 @@ def main() -> None:
                 print(json.dumps(result, sort_keys=True), flush=True)
             finally:
                 wrapped.close()
-    finally:
-        simulation_app.close()
+
 
 
 if __name__ == "__main__":

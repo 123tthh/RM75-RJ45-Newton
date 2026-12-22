@@ -302,7 +302,7 @@ def add_rj45_rod_to_builder(
     """Inject one cable-bearing plug into the current cloned world."""
     if world_idx == 0:
         registry.clear_indices()
-    SolverVBD.register_custom_attributes(builder, dahl_defaults_enabled=False)
+    SolverVBD.register_custom_attributes(builder)
     # Exact contact broad-phase margin used by the official RJ45 VBD example.
     # Without it the small latch lip is discovered too late for the one-hinge
     # PD spring to rotate before the plug body stalls at the socket shoulder.
@@ -685,5 +685,5 @@ def install_rj45_rod_builder_hook(registry: Rj45RodRegistry) -> None:
     NewtonManager._rj45_rod_registry = registry
     if _add_registered_rj45_rods not in NewtonManager._per_world_builder_hooks:
         NewtonManager._per_world_builder_hooks.append(_add_registered_rj45_rods)
-    if _color_rj45_rods not in NewtonManager._post_replicate_hooks:
+    if hasattr(NewtonManager, "_post_replicate_hooks") and _color_rj45_rods not in NewtonManager._post_replicate_hooks:
         NewtonManager._post_replicate_hooks.append(_color_rj45_rods)

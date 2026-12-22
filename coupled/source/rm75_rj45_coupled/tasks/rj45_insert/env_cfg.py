@@ -22,7 +22,7 @@ from isaaclab.scene import InteractiveSceneCfg
 from isaaclab.sim import SimulationCfg
 from isaaclab.utils.configclass import configclass
 from isaaclab_contrib.coupling import CouplerEntryCfg
-from isaaclab_contrib.deformable import NewtonModelCfg
+from isaaclab_newton.physics.newton_manager_cfg import NewtonSoftContactCfg
 from isaaclab_newton.physics import MJWarpSolverCfg, NewtonCfg, NewtonShapeCfg
 
 from rm75_rj45_coupled.physics.coupled_cfg import (
@@ -70,10 +70,6 @@ PROXY_BODY_PATTERNS = (ROBOT_BODY_PATTERN,)
 def make_coupled_physics_cfg() -> NewtonCfg:
     """Create the MJWarp-arm/VBD-connector proxy topology."""
     return NewtonCfg(
-        # The socket is a hollow mesh with an SDF collider; replication must
-        # retain that authored representation instead of replacing it by a
-        # convex hull.
-        simplify_meshes=False,
         solver_cfg=Rj45CoupledSolverCfg(
             entries=[
                 CouplerEntryCfg(
@@ -125,11 +121,11 @@ def make_coupled_physics_cfg() -> NewtonCfg:
             # Experimental until socket-contact-only harvest excludes the
             # free-space plug-root constraint transient from the raw path.
             plug_root_unrelaxed_feedback=False,
-            model_cfg=NewtonModelCfg(
-                soft_contact_ke=1.0e5,
-                soft_contact_kd=0.0,
-                soft_contact_mu=2.0,
-            ),
+        ),
+        soft_contact_cfg=NewtonSoftContactCfg(
+            soft_contact_ke=1.0e5,
+            soft_contact_kd=0.0,
+            soft_contact_mu=2.0,
         ),
         default_shape_cfg=NewtonShapeCfg(
             # VBD rigid-contact material: lower peak insertion impulse while

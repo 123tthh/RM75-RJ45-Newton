@@ -10,11 +10,6 @@ from dataclasses import dataclass
 import torch
 
 from .constants import CAVITY_DEPTH_REWARD_SIGMA_M, CAVITY_DEPTH_TARGET_M
-from .rewards_v2 import (
-    compute_lateral_centering_reward,
-    compute_depth_lateral_coupled_reward,
-    compute_progressive_lateral_penalty,
-)
 
 
 @dataclass(frozen=True)
@@ -176,19 +171,12 @@ def compute_stage_i_reward(
             min=0.0,
             max=depth_progress_cap_m,
         )
-    # V2 Rewards: Strong center attraction + depth-lateral coupling
-    lateral_centering = compute_lateral_centering_reward(lateral_error, weight=20.0)
-    depth_coupled = compute_depth_lateral_coupled_reward(
-        insertion_depth, lateral_error, depth_weight=100.0
-    )
-    lateral_penalty = compute_progressive_lateral_penalty(lateral_error)
-
+    # Keep a gradient inside the 2 mm gate. The old V2 3 mm plateau
+    # covered the entire gate and its +100 depth term dominated success.
     terms = {
         "keypoint": weights.keypoint * torch.exp(-5.0 * keypoint_distance) * positive_mask,
-        # V2: Replace lateral_position with strong centering reward
-        "lateral_centering": lateral_centering * positive_mask,
-        # V2: Depth-lateral coupling replaces separate depth reward
-        "depth_coupled": depth_coupled * alignment_factor * positive_mask,
+        "lateral_position": weights.lateral_position
+        * torch.exp(-(lateral_error / lateral_reward_sigma_m).square()) * positive_mask,
         "axis": weights.axis * alignment_factor * entrance_proximity * positive_mask,
         "depth": depth_reward * alignment_factor * lateral_ready.float() * positive_mask,
         "depth_progress": depth_progress_reward
@@ -206,8 +194,7 @@ def compute_stage_i_reward(
         "action_rate": -weights.action_rate * torch.sum((action - previous_action).square(), dim=-1),
         "force": -weights.force * torch.relu(wrist_force_norm - force_limit_n).square(),
         "torque": -weights.torque * torch.relu(wrist_torque_norm - torque_limit_nm).square(),
-        # V2: Replace lateral_boundary with progressive penalty
-        "lateral_penalty": lateral_penalty,
+        "lateral_boundary": -weights.lateral_boundary * lateral_excess,
         "far_from_entrance": -weights.far_from_entrance
         * torch.relu(-insertion_depth - far_from_entrance_threshold_m),
         "overshoot": -weights.overshoot * torch.relu(insertion_depth - usable_depth_m) / (

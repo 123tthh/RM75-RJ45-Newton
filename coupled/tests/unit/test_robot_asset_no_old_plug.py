@@ -17,8 +17,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME_URDF = ROOT / "assets/runtime/robot/rm75_gripper_no_plug.urdf"
-SOURCE_URDF = Path(
-    "/home/gtk/RM75_training_robot_asset/RM75_FIXED_GRIPPER/"
+SOURCE_ROOT = ROOT.parent / "rigid/assets"
+SOURCE_URDF = SOURCE_ROOT / (
+    "RM75_FIXED_GRIPPER/"
     "EG2_4C2_rigid_RM75_6F_EG2_4C2_rj45_plug_rj45_plug.urdf"
 )
 
@@ -33,7 +34,7 @@ def test_source_hashes_match_read_only_inventory_snapshot() -> None:
     inventory = json.loads(
         (ROOT / "assets/source_manifest/robot_asset_inventory.json").read_text(encoding="utf-8")
     )
-    asset_root = Path(inventory["asset_root"])
+    asset_root = SOURCE_ROOT
     for record in inventory["files"]:
         path = asset_root / record["relative_path"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"]

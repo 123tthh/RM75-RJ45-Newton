@@ -150,6 +150,7 @@ class Rj45InsertEnv(DirectRLEnv):
         self._last_success = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
         self._last_keypoint_distance = torch.zeros((self.num_envs, 4), device=self.device)
         self._last_lateral_error = torch.zeros(self.num_envs, device=self.device)
+        self._previous_depth = torch.zeros(self.num_envs, device=self.device)
         self._last_insertion_depth = torch.zeros(self.num_envs, device=self.device)
         self._last_align_deg = torch.zeros(self.num_envs, device=self.device)
         self._last_in_bounds_xy = torch.zeros(self.num_envs, dtype=torch.bool, device=self.device)
@@ -306,10 +307,13 @@ class Rj45InsertEnv(DirectRLEnv):
         self._ensure_robot_mesh_collisions()
         spawn_ground_plane(prim_path="/World/ground", cfg=GroundPlaneCfg())
         self._copy_fixture_prims()
-        src, dest = "/World/envs/env_0", "/World/envs/env_{}"
-        positions = cloner.grid_transforms(self.scene.num_envs, self.scene.cfg.env_spacing, device=self.device)[0]
-        plan = cloner.ClonePlan.from_env_0(src, dest, self.scene.num_envs, self.device, positions)
-        cloner.replicate(plan, stage=self.scene.stage)
+        from isaaclab.assets import AssetBaseCfg
+        fixtures = [path.rsplit("/", 1)[-1] for path in self.cfg.fixture_prim_paths]
+        assets = [self.cfg.robot] + [AssetBaseCfg(prim_path=f"/World/envs/env_.*/{x}") for x in fixtures]
+        plan = cloner.clone_plan_from_env_0(
+            self.scene.cfg.clone_cfg, assets, self.scene.num_envs, self.scene.cfg.env_spacing
+        )
+        cloner.replicate(plan)
         if self.device == "cpu":
             self.scene.filter_collisions(global_prim_paths=[])
         self.scene.articulations["robot"] = self.robot
@@ -1111,7 +1115,7 @@ class Rj45InsertEnv(DirectRLEnv):
             lateral_ready_m=self.cfg.insertion_lateral_ready_m,
             lateral_reward_sigma_m=self.cfg.reward_lateral_position_sigma_m,
             depth_progress_delta_m=torch.clamp(
-                terms["insertion_depth"] - self._last_insertion_depth,
+                terms["insertion_depth"] - self._previous_depth,
                 min=0.0,
                 max=self.cfg.reward_depth_progress_cap_m,
             ),
@@ -1181,6 +1185,7 @@ class Rj45InsertEnv(DirectRLEnv):
         self._last_success[:] = terminated
         self._last_keypoint_distance[:] = self._compute_keypoint_distances(plug_pos, plug_quat)
         self._last_lateral_error[:] = terms["lateral_error"]
+        self._previous_depth.copy_(self._last_insertion_depth)
         self._last_insertion_depth[:] = terms["insertion_depth"]
         self._last_align_deg[:] = terms["align_deg"]
         timeout = self.episode_length_buf >= self.max_episode_length - 1
@@ -1209,6 +1214,7 @@ class Rj45InsertEnv(DirectRLEnv):
         self._last_success[env_ids] = False
         self._last_keypoint_distance[env_ids] = 0.0
         self._last_lateral_error[env_ids] = 0.0
+        self._previous_depth[env_ids] = 0.0
         self._last_insertion_depth[env_ids] = 0.0
         self._last_align_deg[env_ids] = 0.0
         self._last_in_bounds_xy[env_ids] = False

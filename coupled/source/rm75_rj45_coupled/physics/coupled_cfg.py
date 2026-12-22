@@ -24,7 +24,7 @@ from isaaclab.physics import PhysicsManager
 from isaaclab.utils.configclass import configclass
 from isaaclab_contrib.coupling import CouplerProxyCfg, CouplerProxyMappingCfg
 from isaaclab_contrib.coupling.coupler import NewtonCouplerManager
-from isaaclab_contrib.deformable import VBDSolverCfg
+from isaaclab_newton.physics.vbd_manager_cfg import VBDSolverCfg
 from isaaclab_newton.physics import NewtonManager
 from newton import Contacts, Control, Model, State
 from newton.solvers import SolverMuJoCo
@@ -392,7 +392,7 @@ class NewtonRj45CoupledManager(NewtonCouplerManager):
                     state_0.body_q,
                     state_0.body_qd,
                     state_0.body_f,
-                    NewtonManager._model.body_mass,
+                    NewtonManager.get_model().body_mass,
                     cls._official_latch_pd_targets_w,
                     cls._official_latch_pd_active,
                     cls._official_latch_pd_plug_ids,
@@ -401,7 +401,7 @@ class NewtonRj45CoupledManager(NewtonCouplerManager):
                     cls._official_latch_pd_damping,
                     cls._official_latch_pd_gravity,
                 ],
-                device=NewtonManager._model.device,
+                device=NewtonManager.get_model().device,
             )
         super()._step_solver(state_0, state_1, control, contacts, substep_dt)
         if (
@@ -431,14 +431,14 @@ class NewtonRj45CoupledManager(NewtonCouplerManager):
                         connector_contacts.rigid_contact_point0,
                         connector_contacts.rigid_contact_point1,
                         connector_contacts.rigid_contact_force,
-                        NewtonManager._model.shape_body,
+                        NewtonManager.get_model().shape_body,
                         cls._rj45_connector_shape_to_root,
                         cls._rj45_socket_shape_mask,
-                        NewtonManager._model.body_com,
+                        NewtonManager.get_model().body_com,
                         state_1.body_q,
                         cls._rj45_root_contact_wrenches,
                     ],
-                    device=NewtonManager._model.device,
+                    device=NewtonManager.get_model().device,
                 )
                 wp.launch(
                     _replace_rj45_root_feedback_from_contact,
@@ -448,7 +448,7 @@ class NewtonRj45CoupledManager(NewtonCouplerManager):
                         cls._rj45_root_body_mask,
                         cls._rj45_root_contact_wrenches,
                     ],
-                    device=NewtonManager._model.device,
+                    device=NewtonManager.get_model().device,
                 )
             wp.launch(
                 _clamp_rj45_proxy_feedback,
@@ -458,7 +458,7 @@ class NewtonRj45CoupledManager(NewtonCouplerManager):
                     cls._rj45_root_body_mask,
                     *cls._rj45_feedback_limits,
                 ],
-                device=NewtonManager._model.device,
+                device=NewtonManager.get_model().device,
             )
 
     @classmethod

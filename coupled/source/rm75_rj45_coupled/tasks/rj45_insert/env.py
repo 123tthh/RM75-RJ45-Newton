@@ -319,14 +319,13 @@ class Rj45CableInsertEnv(DirectRLEnv):
             socket_uniform_scale=float(self.cfg.socket_uniform_scale),
             socket_local_scale=self.cfg.socket_local_scale,
         )
-        src, dest = "/World/envs/env_0", "/World/envs/env_{}"
-        positions = cloner.grid_transforms(
-            self.scene.num_envs,
-            self.scene.cfg.env_spacing,
-            device=self.device,
-        )[0]
-        plan = cloner.ClonePlan.from_env_0(src, dest, self.scene.num_envs, self.device, positions)
-        cloner.replicate(plan, stage=self.scene.stage)
+        from isaaclab.assets import AssetBaseCfg
+        fixtures = ["TableTop", "TableBase", "Socket"]
+        assets = [self.cfg.robot] + [AssetBaseCfg(prim_path=f"/World/envs/env_.*/{x}") for x in fixtures]
+        plan = cloner.clone_plan_from_env_0(
+            self.scene.cfg.clone_cfg, assets, self.scene.num_envs, self.scene.cfg.env_spacing
+        )
+        cloner.replicate(plan)
         if self.device == "cpu":
             self.scene.filter_collisions(global_prim_paths=[])
         self.scene.articulations["robot"] = self.robot

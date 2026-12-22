@@ -1348,9 +1348,9 @@ def main() -> None:
                         # this from a headless run where it was never present.
                         early_stop_reason = "newton_viewer_closed"
                         break
+                insertion_axis = -unwrapped._socket_axis_w
                 if args_cli.teacher:
                     state = unwrapped._last_task_state
-                    insertion_axis = -unwrapped._socket_axis_w
                     plug_position, _, _ = unwrapped._plug_pose_and_twist()
                     # The upright socket's arm-side wall is the limiting lip
                     # for the 1.11x geometry.  Bias only the *lateral* staging
@@ -3062,7 +3062,7 @@ def main() -> None:
             state = unwrapped._last_task_state
             plug_pos, plug_quat, _ = unwrapped._plug_pose_and_twist()
             socket_sdf_shape_labels: list[str] = []
-            model = NewtonManager._model
+            model = NewtonManager.get_model()
             model_body_masses = model.body_mass.numpy()
             official_pd_body_masses_kg = {
                 str(label): float(model_body_masses[body_id])
