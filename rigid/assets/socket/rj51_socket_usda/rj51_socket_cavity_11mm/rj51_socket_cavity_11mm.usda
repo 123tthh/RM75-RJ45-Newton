@@ -1,0 +1,114 @@
+#usda 1.0
+(
+    defaultPrim = "rj51_socket_cavity_11mm"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "rj51_socket_cavity_11mm" (
+    prepend payload = @../rj51_socket/rj51_socket.usda@
+)
+{
+    over "base_link"
+    {
+        over "visuals"
+        {
+            token visibility = "invisible"
+        }
+
+        over "collisions"
+        {
+            token visibility = "invisible"
+
+            over "collision_0"
+            {
+                over "child_0" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                    bool physics:collisionEnabled = 0
+                }
+            }
+        }
+
+        def Xform "procedural_socket"
+        {
+            def Cube "wall_x_min" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                bool physics:collisionEnabled = 1
+                color3f[] primvars:displayColor = [(0.52, 0.56, 0.6)]
+                double size = 1
+                float3 xformOp:scale = (1.1499999, 9.533334, 16.099998)
+                double3 xformOp:translate = (-1.011798508351312, -0.8021644693713617, 10.56281119702459)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_x_max" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                bool physics:collisionEnabled = 1
+                color3f[] primvars:displayColor = [(0.52, 0.56, 0.6)]
+                double size = 1
+                float3 xformOp:scale = (1.1499996, 9.533334, 16.099998)
+                double3 xformOp:translate = (13.138201944643988, -0.8021644693713617, 10.56281119702459)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_z_min" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                bool physics:collisionEnabled = 1
+                color3f[] primvars:displayColor = [(0.52, 0.56, 0.6)]
+                double size = 1
+                float3 xformOp:scale = (13.000001, 9.533334, 5.7999997)
+                double3 xformOp:translate = (6.063201777750983, -0.8021644693713617, 5.412811362427478)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "wall_z_max" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                bool physics:collisionEnabled = 1
+                color3f[] primvars:displayColor = [(0.52, 0.56, 0.6)]
+                double size = 1
+                float3 xformOp:scale = (13.000001, 9.533334, 0.5)
+                double3 xformOp:translate = (6.063201777750983, -0.8021644693713617, 18.362810888570554)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "backstop" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                bool physics:collisionEnabled = 1
+                color3f[] primvars:displayColor = [(0.52, 0.56, 0.6)]
+                double size = 1
+                float3 xformOp:scale = (13.000001, 0.5, 9.799999)
+                double3 xformOp:translate = (6.063201777750983, 3.714502197295305, 13.212811053973443)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            # Outer-housing extension only.  The socket root maps local +Y to
+            # world -Z, so this reaches the Cube without moving the cavity
+            # mouth, its four privileged corners, or the 11 mm backstop depth.
+            # Dimensions were measured against assets/scenes/5_socket_11mm.usd:
+            # the original socket bottom was 11.961538 mm above Cube's top.
+            def Cube "support_extension" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                bool physics:collisionEnabled = 1
+                color3f[] primvars:displayColor = [(0.52, 0.56, 0.6)]
+                double size = 1
+                float3 xformOp:scale = (15.3, 10.366666, 16.099998)
+                double3 xformOp:translate = (6.063201777750983, 9.147835330628638, 10.56281119702459)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+    }
+}
